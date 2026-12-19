@@ -45,6 +45,24 @@ def get_current_user(
     return user
 
 
+def get_optional_current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
+) -> User | None:
+    """Return active User if valid Bearer JWT is provided, else None."""
+    if credentials is None or credentials.scheme.lower() != "bearer":
+        return None
+    try:
+        payload = decode_token(credentials.credentials)
+        user_id = int(payload["sub"])
+    except (jwt.PyJWTError, KeyError, ValueError):
+        return None
+    user = db.get(User, user_id)
+    if user is None or not user.is_active:
+        return None
+    return user
+
+
 def require_roles(*allowed_roles: RoleName) -> Callable[[User], User]:
     """Return a dependency enforcing that the current user has one of allowed_roles."""
     allowed = {role.value for role in allowed_roles}

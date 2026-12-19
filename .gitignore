@@ -1,25 +1,61 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-.pytest_cache/
-
-# Node / Next.js
+# Frontend dependencies
 node_modules/
 .next/
 out/
-build/
 dist/
+build/
+coverage/
+*.tsbuildinfo
 
-# Environment & secrets
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables and secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+!.env.*.example
 
-# OS / IDE
+# SSL certificates and private keys
+*.pem
+*.key
+*.pfx
+*.p12
+certificates/
+certs/
+
+# Database files and backups
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+backups/
+private_backups/
+
+# Uploaded citizen data
+uploads/
+recordings/
+media_uploads/
+
+# AI model files
+*.pt
+*.pth
+*.safetensors
+*.onnx
+model_cache/
+whisper_models/
+
+# Logs
+*.log
+logs/
+
+# Operating system
 .DS_Store
 Thumbs.db
-.vscode/
-.idea/

@@ -30,6 +30,13 @@ class Settings(BaseSettings):
 
     CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
 
+    PRIVATE_UPLOAD_DIR: str = "storage/private_uploads"
+    MAX_UPLOAD_SIZE_MB: int = 15
+
+    # Open-source Voice / Whisper configuration
+    WHISPER_MODEL_SIZE: str = "base"
+    WHISPER_DEVICE: str = "cpu"
+
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod
     def parse_cors_origins(cls, value: str | List[str]) -> List[str]:

@@ -1,5 +1,14 @@
-from app.models.geography import Constituency, LocalBody, Street, Village, Ward
-from app.models.grievance import Category, Complaint, ComplaintStatus, ComplaintStatusHistory
+from app.models.geography import Constituency, DataSource, LocalBody, Street, Village, Ward
+from app.models.grievance import (
+    AuditLog,
+    Category,
+    Complaint,
+    ComplaintAttachment,
+    ComplaintStatus,
+    ComplaintStatusHistory,
+    RequestType,
+    TicketSequence,
+)
 from app.models.user import Role, RoleName, User
 
 __all__ = [
@@ -7,12 +16,17 @@ __all__ = [
     "RoleName",
     "User",
     "Constituency",
+    "DataSource",
     "LocalBody",
     "Ward",
     "Village",
     "Street",
     "Category",
     "Complaint",
+    "ComplaintAttachment",
     "ComplaintStatus",
     "ComplaintStatusHistory",
+    "RequestType",
+    "TicketSequence",
+    "AuditLog",
 ]

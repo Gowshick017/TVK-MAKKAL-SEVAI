@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, require_roles
+from app.core.rate_limit import enforce_rate_limit
 from app.db.session import get_db
 from app.models.user import RoleName, User
 from app.schemas.auth import (
@@ -27,7 +28,11 @@ def register(payload: RegisterRequest, db: Session = Depends(get_db)) -> TokenRe
     return register_citizen(db, payload)
 
 
-@router.post("/login", response_model=TokenResponse)
+@router.post(
+    "/login",
+    response_model=TokenResponse,
+    dependencies=[Depends(enforce_rate_limit("auth_login", max_requests=20, window_seconds=60))],
+)
 def login(payload: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse:
     """Authenticate with email and password and issue a JWT."""
     return authenticate_user(db, payload)
