@@ -29,11 +29,12 @@ async def lifespan(_: FastAPI):
 
 
 def create_app() -> FastAPI:
+    is_prod = settings.APP_ENV.lower() == "production"
     app = FastAPI(
         title=settings.APP_NAME,
         version="0.2.0",
-        docs_url="/docs",
-        redoc_url="/redoc",
+        docs_url=None if is_prod else "/docs",
+        redoc_url=None if is_prod else "/redoc",
         lifespan=lifespan,
     )
 

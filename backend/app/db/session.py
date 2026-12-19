@@ -12,6 +12,8 @@ if settings.DATABASE_URL.startswith("sqlite"):
     engine_kwargs["connect_args"] = {"check_same_thread": False}
 else:
     engine_kwargs["pool_recycle"] = 1800
+    if settings.MYSQL_SSL_CA:
+        engine_kwargs["connect_args"] = {"ssl": {"ca": settings.MYSQL_SSL_CA}}
 
 engine = create_engine(settings.DATABASE_URL, **engine_kwargs)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

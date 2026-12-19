@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
 
     DATABASE_URL: str = "sqlite:///./dev_local.db"
+    MYSQL_SSL_CA: str | None = None
 
     JWT_SECRET_KEY: str = "dev-insecure-placeholder-override-in-env-32chars"
     JWT_ALGORITHM: str = "HS256"
