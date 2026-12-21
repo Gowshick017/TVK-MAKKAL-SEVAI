@@ -8,3 +8,7 @@ __pycache__/
 dev_local.db
 *.db
 .pytest_cache/
+
+!certs/
+certs/*
+!certs/ca.pem
