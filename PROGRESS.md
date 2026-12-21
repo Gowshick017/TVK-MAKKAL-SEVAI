@@ -28,6 +28,7 @@
 - **Migrations:** `0004_data_sources_and_provenance (head)` applied cleanly to `tvk_tiruchengode`.
 - **Backend (`pytest -v`):** **8 passed** (`test_auth_rbac.py`, `test_geography_reference.py`, `test_health.py`, `test_portal_workflows.py`, `test_staff_provisioning.py`).
 - **Frontend (`npm run typecheck` & `npm run build`):** **Passed** (0 errors, 9/9 static pages generated).
+- **Local Login Recovery (2026-12-21):** Applied Alembic migrations `0001`–`0004` to the local SQLite database and verified staff login successfully through both the backend and the Next.js `/api/v1` proxy.
 - **Browser & Responsive Verification (`http://127.0.0.1:3000`):** **Passed** across all 14 viewports (`320×568`, `360×800`, `375×667`, `390×844`, `430×932`, `768×1024`, `820×1180`, `1024×768`, `1280×720`, `1366×768`, `1440×900`, `1920×1080`, `2560×1440`, `3840×2160`) on `/` and `320×568` / `1280×720` on `/track` and `/staff/login` (zero horizontal overflow, working mobile menu, `16px` mobile inputs, `44px` touch targets, `env(safe-area-inset-*)`, `prefers-reduced-motion`, dynamic `MediaRecorder` MIME detection).
 - **Remaining Limitations:** Multi-viewport browser audit ran in Chromium; Firefox, WebKit, and physical Android/iOS devices were not tested in this local Windows environment.
 
